@@ -1,0 +1,109 @@
+@prefix biketheft: <https://berlin.github.io/lod-bicycle_theft/> .
+@prefix btvoc: <https://berlin.github.io/lod-bicycle_theft/vocab/> .
+@prefix btset: <https://berlin.github.io/lod-bicycle_theft/set/> .
+@prefix theft_event: <https://berlin.github.io/lod-bicycle_theft/theft/> .
+@prefix cube: <https://cube.link/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lor: <https://berlinonline.github.io/lod-berlin-lor/> .
+@prefix lorvoc: <https://berlin.github.io/lod-vocabulary/lorunits/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+biketheft:cube a cube:Cube ;
+    schema:name "Fahrraddiebstähle in Berlin"@de ;
+    schema:name "Bicycle theft in Berlin"@en ;
+    schema:description """Der Datencube für Fahrraddiebstähle in Berlin.
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert. Alle `Observations` eines Jahres sind in
+        einem `ObservationSet` zusammengefasst."""@de ;
+    schema:description """The data cube for bicycle theft in Berlin.
+        Each theft or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`. All `Observations` for one year are collected into one
+        `ObservationSet`."""@de ;
+    cube:observationSet 
+        btset:os_2020 ,
+        btset:os_2021 ,
+        btset:os_2022 ,
+        btset:os_2023 ,
+        btset:os_2024 ,
+        btset:os_2025 ,
+        btset:os_2026 ;
+.
+
+btset:os_2020 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2020"@de ;
+    schema:name "Bicycle theft 2020"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2020. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2020. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2021 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2021"@de ;
+    schema:name "Bicycle theft 2021"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2021. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2021. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2022 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2022"@de ;
+    schema:name "Bicycle theft 2022"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2022. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2022. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2023 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2023"@de ;
+    schema:name "Bicycle theft 2023"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2023. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2023. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2024 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2024"@de ;
+    schema:name "Bicycle theft 2024"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2024. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2024. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2025 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2025"@de ;
+    schema:name "Bicycle theft 2025"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2025. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2025. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+btset:os_2026 a cube:ObservationSet ;
+    schema:name "Fahrraddiebstähle 2026"@de ;
+    schema:name "Bicycle theft 2026"@en ;
+    schema:description """Das `ObservationSet` für Fahrraddiebstähle aus dem Jahr 2026. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for bicycle thefts from 2026. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+

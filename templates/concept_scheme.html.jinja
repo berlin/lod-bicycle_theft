@@ -1,0 +1,20 @@
+{% extends 'berlin.lod.vocabtheme/voc_base.html.jinja' %}
+{% set type_icon = type_icon | default('diagram-3') %} 
+{% set top_concepts = node | rdf_property(SKOS.hasTopConcept) | sort %}
+
+{% block info_table_content%}
+  {{ super() }}
+
+  {% for concept in top_concepts %}
+    <tr>
+        <td>Einstiegsbegriff:</td>
+        <td>
+          <a href="{{ concept | relative_uri }}">
+            {% set concept_local_name = helper.prefix_label(concept) %}
+            {{ concept | title_any(['de', 'en'], concept_local_name) }}
+          </a>
+        </td>
+    </tr>
+  {% endfor %}
+
+{% endblock info_table_content %}

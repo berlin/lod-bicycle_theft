@@ -1,0 +1,17 @@
+/assets/berlin.lod.basetheme
+/assets/berlin.lod.statstheme
+/assets/berlin.lod.vocabtheme
+
+/config/berlin.lod.basetheme
+/config/berlin.lod.statstheme
+/config/berlin.lod.vocabtheme
+
+/templates/berlin.lod.basetheme
+/templates/berlin.lod.statstheme
+/templates/berlin.lod.vocabtheme
+
+/data/temp
+/data/test
+_site/
+
+.DS_Store

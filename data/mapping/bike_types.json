@@ -1,0 +1,15 @@
+{
+    "BMX": "bmxBike",
+    "Citybike": "cityBike",
+    "Damenfahrrad": "womensBike",
+    "Fahrrad": "bicycle",
+    "Herrenfahrrad": "mensBike",
+    "Hollandrad": "dutchBicycle",
+    "Kinderfahrrad": "kidsBike",
+    "Klapprad": "foldingBike",
+    "Lastenfahrrad": "cargoBike",
+    "Mountainbike": "mountainBike",
+    "Rennrad": "racingBike",
+    "Trekkingrad": "trekkingBike",
+    "diverse Fahrräder": "variousBikes"
+}

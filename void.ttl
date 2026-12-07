@@ -1,0 +1,91 @@
+@prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix cube: <https://cube.link/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lorvoc: <https://berlin.github.io/lod-vocabulary/lorunits/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix swformats: <https://www.w3.org/ns/formats/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix datenregister: <https://datenregister.berlin.de/dataset/> .
+
+@prefix biketheft: <https://berlin.github.io/lod-bicycle_theft/> .
+@prefix btvoc: <https://berlin.github.io/lod-bicycle_theft/vocab/> .
+@prefix btset: <https://berlin.github.io/lod-bicycle_theft/set/> .
+@prefix theft_event: <https://berlin.github.io/lod-bicycle_theft/theft/> .
+
+biketheft:
+    a void:Dataset ;
+    dcterms:title "Fahrraddiebstähle Berlin"@de ;
+    # dcterms:title "consider adding an English title"@en ;
+    # dcterms:description """(German description)"""@de ;
+    # dcterms:description """(English description)"""@en ;
+    dcterms:created "2026-10-05"^^xsd:date ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    dcterms:publisher biketheft:landeskriminalamt-berlin ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    foaf:homepage <https://github.com/berlin/lod-bicycle_theft> ;
+    # foaf:page <link/to/webpage/with/relevant/information> ;
+    void:dataDump <https://raw.githubusercontent.com/berlin/lod-bicycle_theft/main/data/target/all.ttl> ;
+    void:feature swformats:Turtle ;
+    void:rootResource biketheft:cube ;
+    void:exampleResource btset:os_2022 ;
+    void:exampleResource btset:os_2026 ;
+    void:exampleResource theft_event:910fe1d476bce0a2 ;
+    # one or more vocabularies that are used in the actual data (not just here in the void file)
+    void:vocabulary 
+        blnal:,
+        btvoc:,
+        lorvoc:, 
+        cube: ;
+    prov:wasGeneratedBy biketheft:triplification ;
+    # dcterms:hasVersion <https://berlinonline.github.io/lod-berlin-lor-2019/> ;
+    blnal:changelog <https://github.com/berlin/lod-bicycle_theft/blob/main/CHANGELOG.md> ;
+.
+
+biketheft:landeskriminalamt-berlin
+    a schema:Organization ;
+    schema:name "Landeskriminalamt Berlin"@de ;
+    schema:description "LKA Berlin, LKA St 14 -Analysezentrum-"@de ;
+.
+
+
+biketheft:triplification
+    a prov:Activity ;
+    rdfs:label "Triplifizierung"@de ;
+    rdfs:comment "Die Konvertierung des Quelldatensatzes nach RDF"@de ;
+    prov:used datenregister:fahrraddiebstahl-in-berlin ;
+.
+
+biketheft:impressum
+    a blnal:ImprintPage ;
+    schema:name "Impressum"@de ;
+    schema:name "Imprint"@en ;
+    schema:description """
+## Herausgeber
+
+## Vertretungsberechtigt
+
+## Umsatzsteuer-Identifikationsnummer
+
+## Inhaltlich verantwortlich
+
+## Technischer Betrieb
+GitHub, Inc.<br/>
+github.com
+
+## Gestaltung
+
+## Technische Umsetzung
+BerlinOnline GmbH<br/>
+Open-Data-Team<br/>
+Stefan-Heym-Platz 1<br/>
+10367 Berlin<br/>
+<br/>
+E-Mail: opendata@berlin.de
+"""@de ;
+    schema:about biketheft: ;
+.

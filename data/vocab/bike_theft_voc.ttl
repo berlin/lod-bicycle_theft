@@ -1,0 +1,171 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix swformats: <https://www.w3.org/ns/formats/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+
+@prefix btv: <https://berlin.github.io/lod-bicycle_theft/vocab/> .
+
+btv: a owl:Ontology ;
+    rdfs:label "Bike Theft Voc"@de ;
+    rdfs:comment """Sammlung von Properties, Klassen und Instanzen zur Modellierung von Daten zum
+    Fahrraddiebstahl im Land Berlin"""@de ;
+    void:feature swformats:Turtle ;
+    dcterms:created "2026-10-12"^^xsd:date ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    owl:versionInfo "0.0.2" ;
+    # blnal:changelog <https://github.com/berlin/lod-energyconsumption/blob/main/data/vocab/CHANGELOG.md> ;
+    void:dataDump <https://raw.githubusercontent.com/berlin/lod-bicycle_theft/main/data/vocab/bike_theft_voc.ttl> ;
+.
+
+# Classes
+
+btv:BicycleTheftEvent a owl:Class ;
+    rdfs:subClassOf blnal:Event ;
+    rdfs:label "Theft of a bicycle"@en ;
+    rdfs:label "Diebstahl eines Fahrrads"@de ;
+    rdfs:isDefinedBy btv: ;
+.
+
+# Properties
+
+btv:hasBicycleType a owl:ObjectProperty ;
+    rdfs:label "bicycle type"@en ;
+    rdfs:label "Fahrradtyp"@de ;
+    rdfs:domain btv:BicycleTheftEvent ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy btv: ;
+.
+
+# Concept Hierarchies
+
+## Bicycle Types
+
+btv:bicycleTypes a skos:ConceptScheme ;
+    rdfs:label "bicycle types"@en ;
+    rdfs:label "Fahrradtypen"@de ;
+    skos:hasTopConcept btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:bicycle a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Fahrrad"@de ;
+    skos:prefLabel "bicycle"@en ;
+    skos:narrower 
+        btv:bmxBike ,
+        btv:cityBike ,
+        btv:womensBike ,
+        btv:mensBike ,
+        btv:dutchBicycle ,
+        btv:kidsBike ,
+        btv:foldingBike ,
+        btv:cargoBike ,
+        btv:mountainBike ,
+        btv:racingBike ,
+        btv:trekkingBike ,
+        btv:variousBikes ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:bmxBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "BMX-Rad"@de ;
+    skos:prefLabel "BMX bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:cityBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Citybike"@de ;
+    skos:prefLabel "city bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:womensBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Damenfahrrad"@de ;
+    skos:prefLabel "womens bicycle"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:mensBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Herrenfahrrad"@de ;
+    skos:prefLabel "mens bicycle"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:dutchBicycle a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Hollandrad"@de ;
+    skos:prefLabel "Dutch bicycle"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:kidsBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Kinderfahrrad"@de ;
+    skos:prefLabel "kids bicycle"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:foldingBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Klapprad"@de ;
+    skos:prefLabel "folding bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:cargoBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Lastenfahrrad"@de ;
+    skos:prefLabel "cargo bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:mountainBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Mountainbike"@de ;
+    skos:prefLabel "mountain bik"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:racingBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Rennrad"@de ;
+    skos:prefLabel "racing bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:trekkingBike a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "Trekkingrad"@de ;
+    skos:prefLabel "trekking bike"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.
+
+btv:variousBikes a skos:Concept ;
+    skos:inScheme btv:bicycleTypes ;
+    skos:prefLabel "diverse Fahrräder"@de ;
+    skos:prefLabel "various bikes"@en ;
+    skos:broader btv:bicycle ;
+    rdfs:isDefinedBy btv: ;
+.

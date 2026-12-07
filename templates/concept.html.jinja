@@ -1,0 +1,86 @@
+{% extends 'berlin.lod.vocabtheme/voc_base.html.jinja' %}
+{% set type_icon = type_icon | default('square') %} 
+{% set scheme = node | rdf_property_any(SKOS.inScheme) %}
+
+{% block breadcrumbs %}
+  <div class="row breadcrumbs">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                  <a href="{{ resource_prefix | relative_uri }}">
+                  {{ dataset_breadcrumb }}
+                  </a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="{{ vocab | relative_uri }}">
+                  {% set vocab_local_name = helper.prefix_label(vocab) %}
+                  {{ vocab | title_any(['de', 'en'], vocab_local_name) }}
+                </a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="{{ scheme | relative_uri }}">
+                  {% set scheme_local_name = helper.prefix_label(scheme) %}
+                  {{ scheme | title_any(['de', 'en'], scheme_local_name) }}
+                </a>
+              </li>
+            <li class="breadcrumb-item">
+                {{ title }}
+            </li>
+          </ol>
+      </nav>
+    </div>
+  </div>
+{% endblock breadcrumbs %}
+
+
+{% block info_table_content%}
+  {{ super() }}
+
+  <tr>
+    <td>Schema:</td>
+    <td>
+      <a href="{{ scheme | relative_uri }}">
+        {% set scheme_local_name = helper.prefix_label(scheme) %}
+        {{ scheme | title_any(['de', 'en'], scheme_local_name) }}
+      </a>
+    </td>
+  </tr>
+
+  {% set notations = node | rdf_property(SKOS.notation) | sort %}
+  {% for notation in notations %}
+    <tr>
+      <td>Notation:</td>
+      <td>
+        {{ helper.print_literal(notation) }}
+      </td>
+    </tr>
+  {% endfor %}
+
+  {% set broader_concepts = node | rdf_inverse_property(SKOS.narrower) | sort %}
+  {% for concept in broader_concepts %}
+    <tr>
+        <td>Übergeordnetes Konzept:</td>
+        <td>
+          <a href="{{ concept | relative_uri }}">
+            {% set concept_local_name = helper.prefix_label(concept) %}
+            {{ concept | title_any(['de', 'en'], concept_local_name) }}
+          </a>
+        </td>
+    </tr>
+  {% endfor %}
+  
+  {% set narrower_concepts = node | rdf_property(SKOS.narrower) | sort %}
+  {% for concept in narrower_concepts %}
+    <tr>
+        <td>Untergeordnetes Konzept:</td>
+        <td>
+          <a href="{{ concept | relative_uri }}">
+            {% set concept_local_name = helper.prefix_label(concept) %}
+            {{ concept | title_any(['de', 'en'], concept_local_name) }}
+          </a>
+        </td>
+    </tr>
+  {% endfor %}
+
+{% endblock info_table_content %}

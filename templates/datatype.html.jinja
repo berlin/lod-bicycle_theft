@@ -1,0 +1,20 @@
+{% extends 'berlin.lod.vocabtheme/voc_base.html.jinja' %}
+
+{% set type_icon = type_icon | default('type') %} 
+
+{% block info_table_content%}
+  {{ super() }}
+
+  {% set urls = node | rdf_property(SCHEMA.url) | sort %}
+  {% for url in urls %}
+    <tr>
+        <td>Webseite:</td>
+        <td>
+          <a href="{{ url }}">
+            {{ url }}
+          </a>
+        </td>
+    </tr>
+  {% endfor %}
+
+{% endblock info_table_content %}
